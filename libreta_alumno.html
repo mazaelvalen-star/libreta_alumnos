@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Libreta de Notas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+   
+  body {
+  font-family: 'Montserrat', sans-serif;
+  background-image: url("https://images.unsplash.com/photo-1519681393784-d120267933ba"); 
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  padding: 30px;
+  color: white;
+}
+
+    .formulario {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px); /* Efecto de vidrio */
+      color: white;
+      width: 650px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      color: #e0e0e0;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+      background: transparent;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+    }
+
+    .notas {
+      display: flex;
+      gap: 20px;
+    }
+
+    .notas div {
+      width: 50%;
+    }
+
+    option {
+      background-color: #1a1a2e; /* Para que se vea el texto en el select */
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .libreta {
+      width: 850px;
+      margin: 40px auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .titulo-libreta {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    table {
+      font-family: 'Montserrat', sans-serif;
+      width: 100%;
+      background-color: transparent;
+    }
+
+    td {
+      padding: 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .info-secundaria {
+      margin-top: 8px;
+      display: block;
+      font-size: 0.95em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .dato-alumno {
+      font-size: 1.2em;
+      color: #00f2fe;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .btn-limpiar {
+      background-color: transparent;
+      border: 2px solid white;
+      color: white;
+      display: block;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="formulario">
+    <h1>Libreta de Notas</h1>
+
+    <label>Nombre del alumno:</label>
+    <input type="text" id="alumno" placeholder="Ej: María González">
+
+    <label>Materia:</label>
+    <select id="materia">
+      <option>Base de Datos I</option>
+      <option>Matemáticas I</option>
+      <option>Lengua Extranjera I</option>
+      <option>Programación I</option>
+      <option>Metodología de Sistemas I</option>
+      <option>Probabilidad y Estadística</option>
+      <option>Organización Empresarial</option>
+    </select>
+
+    <div class="notas">
+      <div>
+        <label>Nota 1:</label>
+        <input type="number" id="nota1" min="1" max="10" placeholder="1 - 10">
+      </div>
+
+      <div>
+        <label>Nota 2:</label>
+        <input type="number" id="nota2" min="1" max="10" placeholder="1 - 10">
+      </div>
+    </div>
+
+    <button onclick="agregar()">+ Agregar a la libreta</button>
+  </div>
+
+  <h2 class="titulo-libreta">📘 Libreta</h2>
+
+  <div class="libreta">
+    <table>
+      <tbody id="tabla"></tbody>
+    </table>
+  </div>
+
+  <button class="btn-limpiar" onclick="limpiar()">🗑 Limpiar libreta</button>
+
+  <script>
+    function agregar() {
+      let alumno = document.getElementById("alumno").value;
+      let materia = document.getElementById("materia").value;
+      let nota1 = document.getElementById("nota1").value;
+      let nota2 = document.getElementById("nota2").value;
+
+      // Validación: si los campos están vacíos
+      if (alumno === "" || nota1 === "" || nota2 === "") {
+        alert("Por favor, completa todos los campos.");
+        return;
+      }
+
+      // Validación: Las notas deben estar entre 1 y 10
+      let n1 = parseFloat(nota1);
+      let n2 = parseFloat(nota2);
+      if (n1 < 1 || n1 > 10 || n2 < 1 || n2 > 10) {
+        alert("⚠️ Error: Las notas solo pueden ser del 1 al 10.");
+        return;
+      }
+
+      let promedio = (parseFloat(nota1) + parseFloat(nota2)) / 2;
+
+      // Creamos una estructura que "dice" cada campo explícitamente
+      let fila = `
+        <tr>
+          <td>
+            <div class="dato-alumno">👤 ${alumno.toUpperCase()}</div>
+            <div class="info-secundaria">
+              <span>📚 <strong>Materia:</strong> ${materia}</span> | 
+              <span>📝 <strong>Nota 1:</strong> ${nota1}</span> | 
+              <span>📝 <strong>Nota 2:</strong> ${nota2}</span> | 
+              <span>✨ <strong>Promedio:</strong> <span style="color: #00f2fe">${promedio.toFixed(2)}</span></span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      document.getElementById("tabla").innerHTML += fila;
+
+      document.getElementById("alumno").value = "";
+      document.getElementById("nota1").value = "";
+      document.getElementById("nota2").value = "";
+    }
+
+    function limpiar() {
+      document.getElementById("tabla").innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
